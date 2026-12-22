@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": { "user": { "title": "Dingo Wetterläufer einrichten", "description": "Ein Männchen läuft ab und zu oben durch die Kopfleiste, angezogen passend zum Wetter, auf allen Dashboards und in der Companion-App.",
+      "data": { "wetter": "Wetter", "temperatur": "Außentemperatur (optional)", "lage": "Wetterlage", "tempo": "Tempo", "pause_min": "Pause mindestens", "pause_max": "Pause höchstens", "effekte": "Wettereffekte", "aktiv": "Eingeschaltet" },
+      "data_description": { "wetter": "Wetter-Entität, nach der sich das Männchen anzieht.", "temperatur": "Eigener Temperatursensor. Ohne Auswahl zählt die Temperatur der Wetter-Entität.", "lage": "Automatisch folgt dem echten Wetter. Alles andere ist fest eingestellt, zum Beispiel zum Ausprobieren.", "tempo": "Wie schnell das Männchen läuft (Bildpunkte pro Sekunde). 80 ist gemütlich.", "pause_min": "Kürzeste Wartezeit zwischen zwei Auftritten.", "pause_max": "Längste Wartezeit. Dazwischen wird zufällig gewählt.", "effekte": "Regentropfen, Schneeflocken, Wind und Sterne um das Männchen herum." } } },
+    "error": { "pause_reihenfolge": "„Pause höchstens“ muss mindestens so groß sein wie „Pause mindestens“." },
+    "abort": { "single_instance_allowed": "Dingo Wetterläufer ist schon eingerichtet." }
+  },
+  "options": {
+    "step": { "init": { "title": "Dingo Wetterläufer einstellen",
+      "data": { "wetter": "Wetter", "temperatur": "Außentemperatur (optional)", "lage": "Wetterlage", "tempo": "Tempo", "pause_min": "Pause mindestens", "pause_max": "Pause höchstens", "effekte": "Wettereffekte", "aktiv": "Eingeschaltet" },
+      "data_description": { "wetter": "Wetter-Entität, nach der sich das Männchen anzieht.", "temperatur": "Eigener Temperatursensor. Ohne Auswahl zählt die Temperatur der Wetter-Entität.", "lage": "Automatisch folgt dem echten Wetter. Alles andere ist fest eingestellt, zum Beispiel zum Ausprobieren.", "tempo": "Wie schnell das Männchen läuft (Bildpunkte pro Sekunde). 80 ist gemütlich.", "pause_min": "Kürzeste Wartezeit zwischen zwei Auftritten.", "pause_max": "Längste Wartezeit. Dazwischen wird zufällig gewählt.", "effekte": "Regentropfen, Schneeflocken, Wind und Sterne um das Männchen herum." } } },
+    "error": { "pause_reihenfolge": "„Pause höchstens“ muss mindestens so groß sein wie „Pause mindestens“." }
+  },
+  "selector": { "lage": { "options": { "automatisch": "Automatisch", "heiss": "Heiß", "mild": "Mild", "kalt": "Kalt und trocken", "eiskalt": "Eiskalt (unter 0 °C)", "regen": "Regen", "gewitter": "Gewitter", "schnee": "Schnee", "wind": "Wind", "nebel": "Nebel", "nacht": "Nacht" } } },
+  "entity": {
+    "button": { "jetzt": { "name": "Jetzt loslaufen" } },
+    "number": { "tempo": { "name": "Tempo" }, "pause_min": { "name": "Pause mindestens" }, "pause_max": { "name": "Pause höchstens" } },
+    "select": { "lage": { "name": "Wetterlage", "state": { "automatisch": "Automatisch", "heiss": "Heiß", "mild": "Mild", "kalt": "Kalt und trocken", "eiskalt": "Eiskalt (unter 0 °C)", "regen": "Regen", "gewitter": "Gewitter", "schnee": "Schnee", "wind": "Wind", "nebel": "Nebel", "nacht": "Nacht" } } },
+    "switch": { "aktiv": { "name": "Eingeschaltet" }, "effekte": { "name": "Wettereffekte" } }
+  }
+}

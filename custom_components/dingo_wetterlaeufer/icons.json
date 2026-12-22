@@ -1,0 +1,32 @@
+{
+  "entity": {
+    "button": { "jetzt": { "default": "mdi:run-fast" } },
+    "number": {
+      "tempo": { "default": "mdi:speedometer" },
+      "pause_min": { "default": "mdi:timer-sand" },
+      "pause_max": { "default": "mdi:timer-sand-complete" }
+    },
+    "select": {
+      "lage": {
+        "default": "mdi:weather-partly-cloudy",
+        "state": {
+          "automatisch": "mdi:auto-mode",
+          "heiss": "mdi:weather-sunny",
+          "mild": "mdi:weather-partly-cloudy",
+          "kalt": "mdi:thermometer-low",
+          "eiskalt": "mdi:snowflake-thermometer",
+          "regen": "mdi:weather-pouring",
+          "gewitter": "mdi:weather-lightning",
+          "schnee": "mdi:weather-snowy",
+          "wind": "mdi:weather-windy",
+          "nebel": "mdi:weather-fog",
+          "nacht": "mdi:weather-night"
+        }
+      }
+    },
+    "switch": {
+      "aktiv": { "default": "mdi:walk", "state": { "off": "mdi:sleep" } },
+      "effekte": { "default": "mdi:water", "state": { "off": "mdi:water-off" } }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dingo Wetterläufer – Vorschau</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #11161d; color: #e8edf3; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 20px 48px; }
+  h1 { font-size: 26px; margin: 0; }
+  h2 { font-size: 18px; margin: 28px 0 10px; }
+  h2 small { font-size: 15px; font-weight: 400; color: #a9b5c3; margin-left: 8px; }
+  p { margin: 4px 0 0; color: #a9b5c3; }
+  .leiste { position: sticky; top: 0; z-index: 5; height: 56px; background: #1c2530; border-bottom: 1px solid #2c3846; overflow: hidden; display: flex; align-items: center; gap: 24px; padding: 0 20px; color: #8fa0b3; white-space: nowrap; }
+  .leiste b { color: #e8edf3; font-weight: 600; }
+  .bahn { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .buehne { position: relative; height: 270px; border-radius: 14px; overflow: hidden; }
+  .kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 14px; }
+  .heiss { background: linear-gradient(#5db9ee 0 84%, #ecd29a 84%); }
+  .mild { background: linear-gradient(#8fcdf0 0 84%, #7dbb66 84%); }
+  .kalt { background: linear-gradient(#a9b9c6 0 84%, #8b8a72 84%); }
+  .eiskalt { background: linear-gradient(#5f9fc6 0 84%, #cfeaf7 84%); }
+  .regen { background: linear-gradient(#5a6b7c 0 84%, #46525e 84%); }
+  .gewitter { background: linear-gradient(#343a4e 0 84%, #2a2f3f 84%); }
+  .schnee { background: linear-gradient(#8fa9c4 0 84%, #eef4fa 84%); }
+  .wind { background: linear-gradient(#7fa3b8 0 84%, #6d8f5c 84%); }
+  .nebel { background: linear-gradient(#8996a1 0 84%, #747f86 84%); }
+  .nacht { background: linear-gradient(#1a2244 0 84%, #131934 84%); }
+  .raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .karte { border: 2px solid transparent; border-radius: 12px; padding: 0; background: #1c2530; overflow: hidden; display: flex; flex-direction: column; }
+  .karte .bild { width: 100%; height: 150px; display: flex; align-items: end; justify-content: center; padding-bottom: 7px; }
+  .karte svg { width: 102px; height: 110px; }
+  .karte .sm { animation-iteration-count: infinite; }
+  .karte span { display: block; width: 100%; padding: 6px 4px; font-size: 14px; }
+  .karte.an { border-color: #ffc928; }
+  .alle { border: 1px solid #43546a; background: #1c2530; border-radius: 9px; padding: 8px 16px; }
+  .alle[aria-pressed=true] { background: #ffc928; border-color: #ffc928; color: #1b1b1b; }
+  button:focus-visible { outline: 3px solid #7cc4ff; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="leiste"><b>Zuhause</b><span>Übersicht</span><span>Räume</span><span>Wetter</span><div class="bahn" id="klein"></div></div>
+<main>
+  <div class="kopf">
+    <div><h1>Dingo Wetterläufer</h1><p>Oben in der Leiste läuft er in echter Größe, hier darunter vergrößert.</p></div>
+    <button class="alle" id="alle" aria-pressed="true">Alle nacheinander</button>
+  </div>
+  <div class="buehne" id="buehne"><div class="bahn" id="gross"></div></div>
+  <div id="auswahl"></div>
+</main>
+<script>
+/*JS*/
+</script>
+<script>
+const { aktionen, _: { CSS: css, figur, bleibendes, auftritt } } = dingoWetterlaeufer;
+document.head.append(Object.assign(document.createElement("style"), { textContent: css }));
+const $ = (id) => document.getElementById(id);
+let runde = 0, alle = true;
+
+async function starte(i) {
+  const meine = ++runde;
+  const abgebrochen = () => meine !== runde;
+  while (!abgebrochen()) {
+    const a = aktionen[i];
+    $("buehne").className = "buehne " + a.w;
+    document.querySelectorAll(".karte").forEach((k) => k.classList.toggle("an", k.dataset.nr === String(i)));
+    // Die große Bühne ist schneller durch: dort wiederholen, bis auch die Leiste fertig ist
+    let fertig = false;
+    auftritt($("klein"), a, { abgebrochen }).then(() => (fertig = true));
+    do await auftritt($("gross"), a, { hoehe: 205, abgebrochen }); while (!fertig && !abgebrochen());
+    if (alle) i = (i + 1) % aktionen.length;
+  }
+}
+
+const TITEL = {
+  heiss: ["Heiß", "ab 25 °C"], mild: ["Mild", "10 bis 25 °C"], kalt: ["Kalt und trocken", "0 bis 10 °C"], eiskalt: ["Eiskalt", "unter 0 °C"], regen: ["Regen", "auch Hagel"],
+  gewitter: ["Gewitter", ""], schnee: ["Schnee", "auch Schneeregen"], wind: ["Wind", "ab Windstärke 6"], nebel: ["Nebel", ""], nacht: ["Nacht", ""],
+};
+for (const w in TITEL) {
+  const h = document.createElement("h2");
+  h.innerHTML = `${TITEL[w][0]}<small>${TITEL[w][1]}</small>`;
+  const r = document.createElement("div");
+  r.className = "raster";
+  aktionen.forEach((a, i) => {
+    if (a.w !== w) return;
+    const b = document.createElement("button");
+    b.className = "karte";
+    b.dataset.nr = i;
+    b.innerHTML = `<div class="bild ${w}"><div style="position:relative;left:${a.id === "iglu" ? 34 : a.id === "eisbaer" ? 30 : ["pinguin", "angeln"].includes(a.id) ? -14 : a.bleibt || a.id === "drachen" || a.id === "rutsch" ? 18 : ["vogel", "boot", "hut", "fernrohr", "laternenpfahl", "gespenst"].includes(a.id) || a.w === "gewitter" ? -16 : 0}px"><div style="position:absolute;inset:0">${bleibendes(a)}</div>${figur(a, true)}</div></div><span>${a.n}</span>`;
+    b.onclick = () => { setzeAlle(false); starte(i); scrollTo({ top: 0, behavior: "smooth" }); };
+    r.append(b);
+  });
+  $("auswahl").append(h, r);
+}
+function setzeAlle(an) { alle = an; $("alle").setAttribute("aria-pressed", an); }
+$("alle").onclick = () => { setzeAlle(!alle); if (alle) starte(0); };
+starte(0);
+</script>
+</body>
+</html>

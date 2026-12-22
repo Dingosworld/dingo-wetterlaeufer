@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": { "user": { "title": "Set up Dingo Wetterläufer", "description": "A little character walks through the top bar now and then, dressed for the weather, on all dashboards and in the Companion app.",
+      "data": { "wetter": "Weather", "temperatur": "Outdoor temperature (optional)", "lage": "Weather situation", "tempo": "Speed", "pause_min": "Minimum pause", "pause_max": "Maximum pause", "effekte": "Weather effects", "aktiv": "Enabled" },
+      "data_description": { "wetter": "Weather entity the character dresses for.", "temperatur": "Your own temperature sensor. If empty, the temperature of the weather entity is used.", "lage": "Automatic follows the real weather. Anything else is fixed, for example for trying it out.", "tempo": "Walking speed in pixels per second. 80 is leisurely.", "pause_min": "Shortest wait between two appearances.", "pause_max": "Longest wait. A random value in between is used.", "effekte": "Raindrops, snowflakes, wind and stars around the character." } } },
+    "error": { "pause_reihenfolge": "The maximum pause must not be shorter than the minimum pause." },
+    "abort": { "single_instance_allowed": "Dingo Wetterläufer is already configured." }
+  },
+  "options": {
+    "step": { "init": { "title": "Configure Dingo Wetterläufer",
+      "data": { "wetter": "Weather", "temperatur": "Outdoor temperature (optional)", "lage": "Weather situation", "tempo": "Speed", "pause_min": "Minimum pause", "pause_max": "Maximum pause", "effekte": "Weather effects", "aktiv": "Enabled" },
+      "data_description": { "wetter": "Weather entity the character dresses for.", "temperatur": "Your own temperature sensor. If empty, the temperature of the weather entity is used.", "lage": "Automatic follows the real weather. Anything else is fixed, for example for trying it out.", "tempo": "Walking speed in pixels per second. 80 is leisurely.", "pause_min": "Shortest wait between two appearances.", "pause_max": "Longest wait. A random value in between is used.", "effekte": "Raindrops, snowflakes, wind and stars around the character." } } },
+    "error": { "pause_reihenfolge": "The maximum pause must not be shorter than the minimum pause." }
+  },
+  "selector": { "lage": { "options": { "automatisch": "Automatic", "heiss": "Hot", "mild": "Mild", "kalt": "Cold and dry", "eiskalt": "Freezing (below 0 °C)", "regen": "Rain", "gewitter": "Thunderstorm", "schnee": "Snow", "wind": "Wind", "nebel": "Fog", "nacht": "Night" } } },
+  "entity": {
+    "button": { "jetzt": { "name": "Run now" } },
+    "number": { "tempo": { "name": "Speed" }, "pause_min": { "name": "Minimum pause" }, "pause_max": { "name": "Maximum pause" } },
+    "select": { "lage": { "name": "Weather situation", "state": { "automatisch": "Automatic", "heiss": "Hot", "mild": "Mild", "kalt": "Cold and dry", "eiskalt": "Freezing (below 0 °C)", "regen": "Rain", "gewitter": "Thunderstorm", "schnee": "Snow", "wind": "Wind", "nebel": "Fog", "nacht": "Night" } } },
+    "switch": { "aktiv": { "name": "Enabled" }, "effekte": { "name": "Weather effects" } }
+  }
+}

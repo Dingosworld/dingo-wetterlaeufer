@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Entwürfe fürs Icon, nicht Teil des Projekts
+docs/logo/entwurf-*.png
+docs/logo/uebersicht.*

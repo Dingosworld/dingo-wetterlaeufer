@@ -1,0 +1,14 @@
+{
+  "domain": "dingo_wetterlaeufer",
+  "name": "Dingo Wetterläufer",
+  "codeowners": ["@Dingosworld"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "websocket_api"],
+  "documentation": "https://github.com/Dingosworld/dingo-wetterlaeufer",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/Dingosworld/dingo-wetterlaeufer/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}
