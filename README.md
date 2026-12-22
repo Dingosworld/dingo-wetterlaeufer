@@ -54,22 +54,29 @@ Laufen, Winken und Umschauen gibt es bei jedem Wetter. Dazu kommen je fünf eige
 
 ## Installation
 
-Du brauchst Home Assistant ab Version 2025.1, [HACS](https://hacs.xyz) und eine Wetter-Integration, die eine Wetter-Entität (`weather.…`) anlegt, zum Beispiel Met.no oder den Deutschen Wetterdienst.
+Du brauchst Home Assistant ab Version 2025.1 und eine Wetter-Integration, die eine Wetter-Entität (`weather.…`) anlegt, zum Beispiel Met.no oder den Deutschen Wetterdienst.
 
-1. In HACS oben rechts auf die drei Punkte tippen und **Benutzerdefinierte Repositories** öffnen.
-2. `https://github.com/Dingosworld/dingo-wetterlaeufer` eintragen, Typ **Integration**, hinzufügen.
-3. „Dingo Wetterläufer“ suchen und herunterladen.
-4. Home Assistant neu starten.
-5. **Einstellungen → Geräte & Dienste → Integration hinzufügen** und „Dingo Wetterläufer“ auswählen.
-6. Deine Wetter-Entität auswählen und bestätigen.
-7. Die Seite im Browser mit Strg+F5 neu laden. In der Companion-App die App einmal ganz schließen und neu öffnen.
+[![In deinem Home Assistant öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Dingosworld&repository=dingo-wetterlaeufer&category=integration)
+
+1. Auf den Knopf oben klicken. Dein Home Assistant öffnet sich und fragt, ob du das Projekt hinzufügen möchtest.
+2. „Dingo Wetterläufer“ installieren.
+3. Home Assistant neu starten.
+4. **Einstellungen → Geräte & Dienste → Integration hinzufügen** und „Dingo Wetterläufer“ auswählen.
+5. Deine Wetter-Entität auswählen und bestätigen.
+6. Die Seite im Browser mit Strg+F5 neu laden. In der Companion-App die App einmal ganz schließen und neu öffnen.
 
 **Gleich ausprobieren:** Öffne das Gerät „Dingo Wetterläufer“ und drücke **Jetzt loslaufen**. Das Männchen läuft sofort auf allen offenen Bildschirmen los.
 
 <details>
-<summary>Ohne HACS installieren</summary>
+<summary>Der Knopf klappt nicht? So geht es von Hand</summary>
 
-Den Ordner `custom_components/dingo_wetterlaeufer` nach `/config/custom_components/` kopieren, Home Assistant neu starten und bei Schritt 5 weitermachen.
+**Home Assistant ab 2026.11 (Marketplace):** **Einstellungen → Marketplace** öffnen und oben rechts das Hinzufügen per Link wählen (englisch „Add from link“). `https://github.com/Dingosworld/dingo-wetterlaeufer` eintragen und hinzufügen. Dafür muss GitHub verbunden sein, der Marketplace fragt bei Bedarf danach.
+
+**Ältere Versionen mit [HACS](https://hacs.xyz):** In HACS oben rechts auf die drei Punkte tippen, **Benutzerdefinierte Repositories** öffnen, dieselbe Adresse eintragen und als Typ **Integration** wählen.
+
+Danach oben bei Schritt 2 weitermachen.
+
+**Ganz ohne Marketplace und HACS:** Den Ordner `custom_components/dingo_wetterlaeufer` nach `/config/custom_components/` kopieren und bei Schritt 3 weitermachen.
 
 </details>
 
@@ -83,7 +90,7 @@ Unter **Einstellungen → Geräte & Dienste → Dingo Wetterläufer → Konfigur
 | **Außentemperatur** | eigener Temperatursensor, zum Beispiel im Garten. Ohne Auswahl zählt die Temperatur der Wetter-Entität | leer |
 | **Wetterlage** | „Automatisch“ folgt dem echten Wetter. Alles andere ist fest eingestellt, gut zum Ausprobieren | Automatisch |
 | **Tempo** | Bildpunkte pro Sekunde, 30 bis 400 | 80 |
-| **Pause mindestens / höchstens** | wie oft das Männchen kommt. Dazwischen wird zufällig gewählt | 5 bis 15 Minuten |
+| **Pause mindestens / höchstens** | wie oft das Männchen kommt. Dazwischen wird zufällig gewählt. Kürzer als 1 Minute geht nicht | 5 bis 15 Minuten |
 | **Wettereffekte** | Regentropfen, Schneeflocken, Windstriche und Sterne rund um das Männchen | an |
 | **Eingeschaltet** | der Hauptschalter | an |
 
@@ -128,12 +135,13 @@ Swim trunks and a parasol in the sun, rubber boots and puddles in the rain, a po
 
 **Installation**
 
-1. In HACS open the three-dot menu → **Custom repositories**.
-2. Add `https://github.com/Dingosworld/dingo-wetterlaeufer` as type **Integration**.
-3. Search for "Dingo Wetterläufer" and download it.
-4. Restart Home Assistant.
-5. **Settings → Devices & services → Add integration → Dingo Wetterläufer**, then pick your weather entity.
-6. Reload the page with Ctrl+F5, or close and reopen the Companion app.
+[![Open in your Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Dingosworld&repository=dingo-wetterlaeufer&category=integration)
+
+1. Click the button above and add the repository. By hand: **Settings → Marketplace → Add from link** (Home Assistant 2026.11 or newer) or **HACS → three-dot menu → Custom repositories**, type **Integration**, with `https://github.com/Dingosworld/dingo-wetterlaeufer`.
+2. Install "Dingo Wetterläufer".
+3. Restart Home Assistant.
+4. **Settings → Devices & services → Add integration → Dingo Wetterläufer**, then pick your weather entity.
+5. Reload the page with Ctrl+F5, or close and reopen the Companion app.
 
 Press **Run now** on the device page to try it right away. Speed, pauses, weather effects, an optional outdoor temperature sensor and a fixed weather situation can be set under **Configure**. The settings are available in English and German.
 
